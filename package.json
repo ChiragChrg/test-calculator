@@ -1,0 +1,14 @@
+{
+  "name": "test-calculator",
+  "version": "1.0.0",
+  "description": "A basic in-browser calculator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "npx serve ."
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
