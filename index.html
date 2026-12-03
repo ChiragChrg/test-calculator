@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Scientific calculator</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <main class="stage">
+    <section class="calc" aria-label="Scientific calculator">
+      <div class="display">
+        <div class="status">
+          <span id="s-angle" class="on">DEG</span>
+          <span id="s-2nd">2nd</span>
+          <span id="s-mem">M</span>
+        </div>
+        <div class="expr" id="expr"></div>
+        <div class="result preview" id="result" aria-live="polite">0</div>
+      </div>
+      <div class="keys" id="keys"></div>
+    </section>
+    <aside class="history" aria-label="History">
+      <header><h2>History</h2><button type="button" id="h-clear">Clear</button></header>
+      <ol id="hist"></ol>
+    </aside>
+  </main>
+  <script type="module" src="src/ui.js"></script>
+</body>
+</html>
