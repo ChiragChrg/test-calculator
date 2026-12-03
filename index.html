@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Calculator</title>
+  <script>
+    // Apply a saved theme before first paint to avoid a flash of the wrong colours.
+    try {
+      const t = localStorage.getItem('calc-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="calc" aria-label="Calculator">
+    <div class="bar">
+      <span>Calculator</span>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">☾</button>
+    </div>
+    <output class="display" aria-live="polite">
+      <small id="expression"></small>
+      <span id="value">0</span>
+    </output>
+    <div class="keys">
+      <button type="button" data-action="clear" class="fn">C</button>
+      <button type="button" data-action="backspace" class="fn" aria-label="Backspace">⌫</button>
+      <button type="button" data-action="percent" class="fn">%</button>
+      <button type="button" data-action="operator" data-value="/" class="op" aria-label="Divide">÷</button>
+
+      <button type="button" data-action="digit" data-value="7">7</button>
+      <button type="button" data-action="digit" data-value="8">8</button>
+      <button type="button" data-action="digit" data-value="9">9</button>
+      <button type="button" data-action="operator" data-value="*" class="op" aria-label="Multiply">×</button>
+
+      <button type="button" data-action="digit" data-value="4">4</button>
+      <button type="button" data-action="digit" data-value="5">5</button>
+      <button type="button" data-action="digit" data-value="6">6</button>
+      <button type="button" data-action="operator" data-value="-" class="op" aria-label="Subtract">−</button>
+
+      <button type="button" data-action="digit" data-value="1">1</button>
+      <button type="button" data-action="digit" data-value="2">2</button>
+      <button type="button" data-action="digit" data-value="3">3</button>
+      <button type="button" data-action="operator" data-value="+" class="op" aria-label="Add">+</button>
+
+      <button type="button" data-action="negate" aria-label="Change sign">±</button>
+      <button type="button" data-action="digit" data-value="0">0</button>
+      <button type="button" data-action="decimal" aria-label="Decimal point">.</button>
+      <button type="button" data-action="equals" class="op" aria-label="Equals">=</button>
+    </div>
+  </main>
+  <script type="module" src="src/ui.js"></script>
+</body>
+</html>
